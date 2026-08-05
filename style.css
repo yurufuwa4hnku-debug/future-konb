@@ -1,0 +1,89 @@
+/* 画面全体のゲーム領域 */
+#game {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background-color: #f7f0e8;
+}
+
+/* 茶碗を背景化（2.5倍の巨大サイズ） */
+#bowl {
+    position: absolute;
+    bottom: -35vh;          /* 見切れ具合を調整（大きいのでさらに下へ） */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200vw;           /* ★ ここが2.5倍のポイント（80vw → 200vw） */
+    max-width: 1500px;      /* ★ PCでも巨大に見えるように拡大 */
+    pointer-events: none;   /* 背景化 */
+    z-index: 1;
+}
+
+/* 昆布 */
+.konbu {
+    position: absolute;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* 「これぐらい」ボタン */
+#finish {
+    position: absolute;
+    bottom: 12vh;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 24px;
+    background-color: #8b5e3c;
+    color: white;
+    border-radius: 8px;
+    font-size: 18px;
+    z-index: 20;
+}
+
+/* リトライボタン */
+#retry {
+    position: absolute;
+    bottom: 5vh;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 24px;
+    background-color: #8b5e3c;
+    color: white;
+    border-radius: 8px;
+    font-size: 18px;
+    z-index: 20;
+}
+
+/* 結果テキスト */
+#result {
+    position: absolute;
+    bottom: 20vh;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 20px;
+    color: #333;
+    z-index: 20;
+}
+
+/* SE対策（画面が小さい端末向け） */
+@media (max-height: 700px) {
+    #bowl {
+        bottom: -40vh;      /* SEではさらに見切れさせる */
+        width: 220vw;       /* SEではさらに大きく見せる */
+    }
+
+    #finish {
+        bottom: 14vh;
+        font-size: 16px;
+    }
+
+    #retry {
+        bottom: 6vh;
+        font-size: 16px;
+    }
+
+    #result {
+        bottom: 22vh;
+        font-size: 18px;
+    }
+}
